@@ -1,1 +1,22 @@
-test schema
+user {
+    id
+    name
+    username
+    password
+    image
+
+}
+
+project {
+    id
+    name
+    description
+    
+    user-id -> ref
+
+}
+
+
+kanban {
+    
+}
