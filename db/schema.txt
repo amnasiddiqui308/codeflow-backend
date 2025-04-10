@@ -4,7 +4,6 @@ user {
     username
     password
     image
-
 }
 
 project {
@@ -12,6 +11,7 @@ project {
     name
     description
     user-id
+    created-at 
 }
 
 user-project {
@@ -31,10 +31,8 @@ task {
     description 
     status
     kanban-id
-    deadline 
     created-at
     updated-at  
-
 }
 
 repository {
@@ -48,6 +46,7 @@ file {
     repository-id 
     content
     name 
+    user-id 
 }
 
 commit {
@@ -55,4 +54,6 @@ commit {
     hash 
     repository-id
     message
+    timestamp
+    user-id
 }
