@@ -11,9 +11,7 @@ project {
     id
     name
     description
-    
-    user-id -> ref
-
+    user-id
 }
 
 user-project {
@@ -32,7 +30,7 @@ task {
     title 
     description 
     status
-    board-id
+    kanban-id
     deadline 
     created-at
     updated-at  
@@ -42,5 +40,19 @@ task {
 repository {
     id
     project-id 
-    
+
+}
+
+file {
+    id 
+    repository-id 
+    content
+    name 
+}
+
+commit {
+    id 
+    hash 
+    repository-id
+    message
 }
