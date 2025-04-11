@@ -1,7 +1,7 @@
-const mongoose = require('mongoose');
 import User from "../db/models/user.js"
 import Project from "../db/models/project.js";
 import UserProject from "../db/models/user-project.js";
+import Kanban from "../db/models/kanban.js";
 
 const dummyUsers = [
     {
@@ -87,13 +87,13 @@ async function initDB(){
     console.log(`Users created successfully:\n ${users}`);
 
     // assigning projects to users
-    const assignUsers = dummyProjects.map((project, index) => ({
+    const assignUsersToProjects = dummyProjects.map((project, index) => ({
         ...project,
         userId: users[index % users.length]._id // Distribute projects among users
     }));
 
     // creating dummy projects
-    const projects = await Project.insertMany(assignUsers);
+    const projects = await Project.insertMany(assignUsersToProjects);
     console.log(`Projects created successfully ${projects}`);
 
     // creating user-project relationship and adding entries in userProject table
@@ -107,5 +107,14 @@ async function initDB(){
     );
     console.log(`User-Project table created successfully ${userProjects}`);
 
+    // creating kanban board for each project
+    const kanbanBoards = await Promise.all(
+        projects.map(project => {
+            return Kanban.create({
+                projectId: project._id
+            });
+        })
+    );
+    console.log(`Kanban boards created successfully ${kanbanBoards}`);
 
 }
