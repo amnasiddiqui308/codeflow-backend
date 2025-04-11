@@ -159,76 +159,104 @@ const dummyCommits = [
     }
 ];
 
-async function initDB(){
-    // creating dummy users
-    const users = await User.insertMany(dummyUsers);
-    console.log(`Users created successfully:\n ${users}`);
-
-    // assigning projects to users
-    const assignUsersToProjects = dummyProjects.map((project, index) => ({
-        ...project,
-        userId: users[index % users.length]._id // Distribute projects among users
-    }));
-
-    // creating dummy projects
-    const projects = await Project.insertMany(assignUsersToProjects);
-    console.log(`Projects created successfully ${projects}`);
-
-    // creating user-project relationship and adding entries in userProject table
-    const userProjects = await userProjectAssignment.map(relation => {
-        return UserProject.create({
-            userId: users[relation.userId]._id,
-            projectId: projects[relation.projectId]._id
-        });
-    });
-    console.log(`User-Project table created successfully ${userProjects}`);
-
-    // creating kanban board for each project
-    const kanbanBoards = await projects.map(project => {
-        return Kanban.create({
-            projectId: project._id
-        });
-    });
-    console.log(`Kanban boards created successfully ${kanbanBoards}`);
-
-    // creating tasks for each kanban board
-    const tasks = await kanbanBoards.map((kanban, index) => {
-        const taskData = {
-            ...dummyTasks[index],
-            kanbanId: kanban._id
-        };
-        return Task.create(taskData);
-    });
-    console.log(`Tasks added to kanban boards successfully ${tasks}`);
-
-    // creating repository for each project
-    const repositories = await projects.map(project => {
-        return Repository.create({
-            projectId: project._id
-        });
-    });
-    console.log(`Repositories created successfully ${repositories}`);
+async function initDB() {
+    try {
+        // clear existing data first 
+        await User.deleteMany({});
+        await Project.deleteMany({});
+        await UserProject.deleteMany({});
+        await Kanban.deleteMany({});
+        await Task.deleteMany({});
+        await Repository.deleteMany({});
+        await File.deleteMany({});
+        await Commit.deleteMany({});
     
-    // creating dummy files
-    const files = await repositories.map((repository, index) => {
-        return File.create({
-            name: dummyFiles[index].name,
-            content: dummyFiles[index].content,
-            repositoryId: repository._id,
-            userId: users[index]._id
-        })
-    });
-    console.log(`Files added to repositories added successfully ${files}`);
+        // Create users sequentially
+        const users = await User.insertMany(dummyUsers);
+        console.log('Users created successfully:', users);
 
-    const commits = await repositories.map((repository, index) => {
-        return Commit.create({
-            hash: dummyCommits[index].hash,
-            message: dummyCommits[index].message,
-            repositoryId: repository._id,
-            userId: users[index]._id
-        });
-    });
-    console.log(`Commits added successfully ${commits}`);
+        // Assign projects to users
+        const assignUsersToProjects = dummyProjects.map((project, index) => ({
+            ...project,
+            userId: users[index % users.length]._id
+        }));
+
+        // Create projects sequentially
+        const projects = await Project.insertMany(assignUsersToProjects);
+        console.log('Projects created successfully:', projects);
+
+        // Create user-project relationships sequentially
+        const userProjects = [];
+        for (const relation of userProjectAssignment) {
+            const up = await UserProject.create({
+                userId: users[relation.userId]._id,
+                projectId: projects[relation.projectId]._id
+            });
+            userProjects.push(up);
+        }
+        console.log('User-Project relationships created successfully:', userProjects);
+
+        // Create kanban boards sequentially
+        const kanbanBoards = [];
+        for (const project of projects) {
+            const kanban = await Kanban.create({
+                projectId: project._id
+            });
+            kanbanBoards.push(kanban);
+        }
+        console.log('Kanban boards created successfully:', kanbanBoards);
+
+        // Create tasks sequentially
+        const tasks = [];
+        for (let i = 0; i < kanbanBoards.length; i++) {
+            const task = await Task.create({
+                ...dummyTasks[i],
+                kanbanId: kanbanBoards[i]._id
+            });
+            tasks.push(task);
+        }
+        console.log('Tasks created successfully:', tasks);
+
+        // Create repositories sequentially
+        const repositories = [];
+        for (const project of projects) {
+            const repo = await Repository.create({
+                projectId: project._id
+            });
+            repositories.push(repo);
+        }
+        console.log('Repositories created successfully:', repositories);
+
+        // Create files sequentially
+        const files = [];
+        for (let i = 0; i < repositories.length; i++) {
+            const file = await File.create({
+                name: dummyFiles[i].name,
+                content: dummyFiles[i].content,
+                repositoryId: repositories[i]._id,
+                userId: users[i]._id
+            });
+            files.push(file);
+        }
+        console.log('Files created successfully:', files);
+
+        // Create commits sequentially
+        const commits = [];
+        for (let i = 0; i < repositories.length; i++) {
+            const commit = await Commit.create({
+                hash: dummyCommits[i].hash,
+                message: dummyCommits[i].message,
+                repositoryId: repositories[i]._id,
+                userId: users[i]._id
+            });
+            commits.push(commit);
+        }
+        console.log('Commits created successfully:', commits);
+
+    } catch (error) {
+        console.error('Error during database initialization:', error);
+        throw error;
+    }
 }
 
-module.exports = {initDB}
+module.exports = { initDB };
