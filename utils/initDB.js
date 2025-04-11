@@ -2,6 +2,8 @@ import User from "../db/models/user.js"
 import Project from "../db/models/project.js";
 import UserProject from "../db/models/user-project.js";
 import Kanban from "../db/models/kanban.js";
+import Task from "../db/models/task.js"
+import Repository from "../db/models/repository.js"
 
 const dummyUsers = [
     {
@@ -81,6 +83,34 @@ const userProjectAssignment = [
     { userId: 4, projectId: 2 }
 ];
 
+const dummyTasks = [
+    {
+        title: 'Design homepage layout',
+        description: 'Create wireframes for the main landing page',
+        status: 'Doing'
+    },
+    {
+        title: 'Implement user authentication',
+        description: 'Set up login and registration system',
+        status: 'To Do'
+    },
+    {
+        title: 'Create database schema',
+        description: 'Design the MongoDB collections and relationships',
+        status: 'Done'
+    },
+    {
+        title: 'Write API documentation',
+        description: 'Document all endpoints for developer reference',
+        status: 'To Do'
+    },
+    {
+        title: 'Optimize performance',
+        description: 'Improve loading times and reduce API response sizes',
+        status: 'Doing'
+    }
+]
+
 async function initDB(){
     // creating dummy users
     const users = await User.insertMany(dummyUsers);
@@ -117,4 +147,16 @@ async function initDB(){
     );
     console.log(`Kanban boards created successfully ${kanbanBoards}`);
 
+    const tasks = await Promise.all(
+        kanbanBoards.map((kanban, index) => {
+            const taskData = {
+                ...dummyTasks[index],
+                kanbanId: kanban._id
+            };
+            return Task.create(taskData);
+        })
+    )
+    console.log(`Tasks added to kanban boards successfully ${tasks}`);
+
+    
 }
