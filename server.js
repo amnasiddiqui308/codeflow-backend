@@ -2,10 +2,12 @@ const express = require("express");
 const cors = require("cors");
 const bodyParser = require("body-parser");
 const mongoose = require("mongoose");
+const { logger } = require("./middleware/logger");
 
 const app = express();
 const port = process.env.PORT || 5000;
 
+app.use(logger);
 app.use(cors());
 app.use(bodyParser.json());
 app.use(express.json());
