@@ -10,14 +10,10 @@ const projectSchema = new mongoose.Schema({
     },
     userId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'User', // Reference to the User model
+        ref: 'user', // Reference to the User model
         required: true
-    },
-    createdAt: {
-        type: Date,
-        default: Date.now
     }
-});
+}, {timestamps: true});
 
 const Project = mongoose.model('project', projectSchema);
 export default Project;
