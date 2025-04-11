@@ -1,0 +1,111 @@
+const mongoose = require('mongoose');
+import User from "../db/models/user.js"
+import Project from "../db/models/project.js";
+import UserProject from "../db/models/user-project.js";
+
+const dummyUsers = [
+    {
+        name: 'John Doe',
+        username: 'johndoe',
+        password: 'password123',
+        image: 'https://example.com/images/johndoe.jpg'
+    },
+    {
+        name: 'Jane Smith',
+        username: 'janesmith',
+        password: 'securepass456',
+        image: 'https://example.com/images/janesmith.jpg'
+    },
+    {
+        name: 'Alex Johnson',
+        username: 'alexj',
+        password: 'alexpass789',
+        image: 'https://example.com/images/alexj.jpg'
+    },
+    {
+        name: 'Sarah Williams',
+        username: 'sarahw',
+        password: 'sarahpass321',
+        image: 'https://example.com/images/sarahw.jpg'
+    },
+    {
+        name: 'Mike Brown',
+        username: 'mikeb',
+        password: 'mikepass654',
+        image: 'https://example.com/images/mikeb.jpg'
+    }
+]
+
+const dummyProjects = [
+    {
+        name: 'E-commerce Website',
+        description: 'Online store for selling products'
+    },
+    {
+        name: 'Task Management App',
+        description: 'Application for organizing team tasks'
+    },
+    {
+        name: 'Portfolio Site',
+        description: 'Personal portfolio website'
+    },
+    {
+        name: 'Weather Dashboard',
+        description: 'Real-time weather information system'
+    },
+    {
+        name: 'Social Media Platform',
+        description: 'Community networking application'
+    }
+]
+
+const userProjectAssignment = [
+    // User 0 (John Doe) owns Project 0 and collaborates on Project 3
+    { userId: 0, projectId: 0 },
+    { userId: 0, projectId: 3 },
+
+    // User 1 (Jane Smith) owns Project 1 and collaborates on Project 4
+    { userId: 1, projectId: 1 },
+    { userId: 1, projectId: 4 },
+
+    // User 2 (Alex Johnson) owns Project 2 and collaborates on Project 0
+    { userId: 2, projectId: 2 },
+    { userId: 2, projectId: 0 },
+
+    // User 3 (Sarah Williams) owns Project 3 and collaborates on Project 1
+    { userId: 3, projectId: 3 },
+    { userId: 3, projectId: 1 },
+
+    // User 4 (Mike Brown) owns Project 4 and collaborates on Project 2
+    { userId: 4, projectId: 4 },
+    { userId: 4, projectId: 2 }
+];
+
+async function initDB(){
+    // creating dummy users
+    const users = await User.insertMany(dummyUsers);
+    console.log(`Users created successfully:\n ${users}`);
+
+    // assigning projects to users
+    const assignUsers = dummyProjects.map((project, index) => ({
+        ...project,
+        userId: users[index % users.length]._id // Distribute projects among users
+    }));
+
+    // creating dummy projects
+    const projects = await Project.insertMany(assignUsers);
+    console.log(`Projects created successfully ${projects}`);
+
+    // creating user-project relationship and adding entries in userProject table
+    const userProjects = await Promise.all(
+        userProjectAssignment.map(relation => {
+            return UserProject.create({
+                userId: users[relation.userId]._id,
+                projectId: projects[relation.projectId]._id
+            });
+        })
+    );
+    console.log(`User-Project table created successfully ${userProjects}`);
+
+
+}
