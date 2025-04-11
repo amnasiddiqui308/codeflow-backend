@@ -158,5 +158,13 @@ async function initDB(){
     )
     console.log(`Tasks added to kanban boards successfully ${tasks}`);
 
+    const repositories = await Promise.all(
+        projects.map(project => {
+            return Repository.create({
+                projectId: project._id
+            })
+        })
+    );
+    console.log(`Repositories created successfully ${repositories}`);
     
 }
