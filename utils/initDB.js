@@ -1,11 +1,11 @@
-import User from "../db/models/user.js"
-import Project from "../db/models/project.js";
-import UserProject from "../db/models/user-project.js";
-import Kanban from "../db/models/kanban.js";
-import Task from "../db/models/task.js"
-import Repository from "../db/models/repository.js"
-import File from "../db/models/file.js";
-import Commit from "../db/models/commit.js"
+const User = require("../db/models/user.js")
+const Project = require("../db/models/project.js")
+const UserProject = require("../db/models/user-project.js")
+const Kanban = require("../db/models/kanban.js")
+const Task = require("../db/models/task.js")
+const Repository = require("../db/models/repository.js")
+const File = require("../db/models/file.js")
+const Commit = require("../db/models/commit.js")
 
 const dummyUsers = [
     {
@@ -242,3 +242,5 @@ async function initDB(){
     );
     console.log(`Commits added successfully ${commits}`);
 }
+
+module.exports = {initDB}

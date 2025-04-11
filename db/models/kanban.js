@@ -9,4 +9,4 @@ const kanbanSchema = new mongoose.Schema({
 }, {timestamps: true});
 
 const Kanban = mongoose.model('kanban', kanbanSchema);
-export default Kanban;
+module.exports = Kanban;

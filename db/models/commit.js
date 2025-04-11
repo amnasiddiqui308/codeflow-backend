@@ -25,4 +25,4 @@ const commitSchema = new mongoose.Schema({
 }, {timestamps: true});
 
 const Commit = mongoose.model('commit', commitSchema);
-export default Commit;
+module.exports = Commit;

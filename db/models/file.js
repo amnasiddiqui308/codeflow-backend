@@ -23,4 +23,4 @@ const fileSchema = new mongoose.Schema({
 }, {timestamps: true});
 
 const File = mongoose.model("file", fileSchema);
-export default File;
+module.exports = File;

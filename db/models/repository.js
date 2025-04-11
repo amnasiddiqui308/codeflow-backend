@@ -9,4 +9,4 @@ const repositorySchema = new mongoose.Schema({
 }, {timestamps: true});
 
 const Repository = mongoose.model('repository', repositorySchema);
-export default Repository;
+module.exports = Repository;

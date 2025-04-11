@@ -16,4 +16,4 @@ const projectSchema = new mongoose.Schema({
 }, {timestamps: true});
 
 const Project = mongoose.model('project', projectSchema);
-export default Project;
+module.exports = Project;

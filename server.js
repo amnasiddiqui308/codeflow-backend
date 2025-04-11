@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const bodyParser = require("body-parser");
 const mongoose = require("mongoose");
+const { initDB } = require("./utils/initDB");
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -24,6 +25,7 @@ const startServer = async () => {
         app.listen(port, () => {
             console.log(`Server is running at http://localhost:${port}`);
         });
+        initDB();
 
     } catch (err) {
         console.error('Error connecting to MongoDB:', err);
