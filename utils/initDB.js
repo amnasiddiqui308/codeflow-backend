@@ -4,6 +4,7 @@ import UserProject from "../db/models/user-project.js";
 import Kanban from "../db/models/kanban.js";
 import Task from "../db/models/task.js"
 import Repository from "../db/models/repository.js"
+import File from "../db/models/file.js";
 
 const dummyUsers = [
     {
@@ -111,6 +112,29 @@ const dummyTasks = [
     }
 ]
 
+const dummyFiles = [
+    {
+        name: 'index.html',
+        content: '<!DOCTYPE html>\n<html>\n<head>\n<title>Project</title>\n</head>\n<body>\n</body>\n</html>'
+    },
+    {
+        name: 'styles.css',
+        content: 'body {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  padding: 0;\n}'
+    },
+    {
+        name: 'app.js',
+        content: 'console.log("Hello World");\n\nfunction init() {\n  // Application initialization\n}'
+    },
+    {
+        name: 'README.md',
+        content: '# Project Documentation\n\n## Getting Started\n\n1. Install dependencies\n2. Run the server'
+    },
+    {
+        name: 'config.json',
+        content: '{\n  "apiUrl": "https://api.example.com",\n  "debugMode": false\n}'
+    }
+];
+
 async function initDB(){
     // creating dummy users
     const users = await User.insertMany(dummyUsers);
@@ -147,6 +171,7 @@ async function initDB(){
     );
     console.log(`Kanban boards created successfully ${kanbanBoards}`);
 
+    // creating tasks for each kanban board
     const tasks = await Promise.all(
         kanbanBoards.map((kanban, index) => {
             const taskData = {
@@ -158,6 +183,7 @@ async function initDB(){
     )
     console.log(`Tasks added to kanban boards successfully ${tasks}`);
 
+    // creating repository for each project
     const repositories = await Promise.all(
         projects.map(project => {
             return Repository.create({
@@ -167,4 +193,16 @@ async function initDB(){
     );
     console.log(`Repositories created successfully ${repositories}`);
     
+    // creating dummy files
+    const files = await Promise.all(
+        repositories.map((repository, index) => {
+            return File.create({
+                name: dummyFiles[index].name,
+                content: dummyFiles[index].content,
+                repositoryId: repository._id,
+                userId: users[index]._id
+            })
+        })
+    );
+    console.log(`Files added to repositories added successfully ${files}`);
 }
