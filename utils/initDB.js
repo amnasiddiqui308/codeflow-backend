@@ -175,71 +175,59 @@ async function initDB(){
     console.log(`Projects created successfully ${projects}`);
 
     // creating user-project relationship and adding entries in userProject table
-    const userProjects = await Promise.all(
-        userProjectAssignment.map(relation => {
-            return UserProject.create({
-                userId: users[relation.userId]._id,
-                projectId: projects[relation.projectId]._id
-            });
-        })
-    );
+    const userProjects = await userProjectAssignment.map(relation => {
+        return UserProject.create({
+            userId: users[relation.userId]._id,
+            projectId: projects[relation.projectId]._id
+        });
+    });
     console.log(`User-Project table created successfully ${userProjects}`);
 
     // creating kanban board for each project
-    const kanbanBoards = await Promise.all(
-        projects.map(project => {
-            return Kanban.create({
-                projectId: project._id
-            });
-        })
-    );
+    const kanbanBoards = await projects.map(project => {
+        return Kanban.create({
+            projectId: project._id
+        });
+    });
     console.log(`Kanban boards created successfully ${kanbanBoards}`);
 
     // creating tasks for each kanban board
-    const tasks = await Promise.all(
-        kanbanBoards.map((kanban, index) => {
-            const taskData = {
-                ...dummyTasks[index],
-                kanbanId: kanban._id
-            };
-            return Task.create(taskData);
-        })
-    );
+    const tasks = await kanbanBoards.map((kanban, index) => {
+        const taskData = {
+            ...dummyTasks[index],
+            kanbanId: kanban._id
+        };
+        return Task.create(taskData);
+    });
     console.log(`Tasks added to kanban boards successfully ${tasks}`);
 
     // creating repository for each project
-    const repositories = await Promise.all(
-        projects.map(project => {
-            return Repository.create({
-                projectId: project._id
-            })
-        })
-    );
+    const repositories = await projects.map(project => {
+        return Repository.create({
+            projectId: project._id
+        });
+    });
     console.log(`Repositories created successfully ${repositories}`);
     
     // creating dummy files
-    const files = await Promise.all(
-        repositories.map((repository, index) => {
-            return File.create({
-                name: dummyFiles[index].name,
-                content: dummyFiles[index].content,
-                repositoryId: repository._id,
-                userId: users[index]._id
-            })
+    const files = await repositories.map((repository, index) => {
+        return File.create({
+            name: dummyFiles[index].name,
+            content: dummyFiles[index].content,
+            repositoryId: repository._id,
+            userId: users[index]._id
         })
-    );
+    });
     console.log(`Files added to repositories added successfully ${files}`);
 
-    const commits = await Promise.all(
-        repositories.map((repository, index) => {
-            return Commit.create({
-                hash: dummyCommits[index].hash,
-                message: dummyCommits[index].message,
-                repositoryId: repository._id,
-                userId: users[index]._id
-            })
-        })
-    );
+    const commits = await repositories.map((repository, index) => {
+        return Commit.create({
+            hash: dummyCommits[index].hash,
+            message: dummyCommits[index].message,
+            repositoryId: repository._id,
+            userId: users[index]._id
+        });
+    });
     console.log(`Commits added successfully ${commits}`);
 }
 
