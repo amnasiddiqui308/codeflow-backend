@@ -5,6 +5,7 @@ import Kanban from "../db/models/kanban.js";
 import Task from "../db/models/task.js"
 import Repository from "../db/models/repository.js"
 import File from "../db/models/file.js";
+import Commit from "../db/models/commit.js"
 
 const dummyUsers = [
     {
@@ -135,6 +136,29 @@ const dummyFiles = [
     }
 ];
 
+const dummyCommits = [
+    {
+        hash: "a1b2c3d4e5",
+        message: "Initial project setup"
+    },
+    {
+        hash: "f6g7h8i9j0",
+        message: "Added authentication middleware"
+    },
+    {
+        hash: "k1l2m3n4o5",
+        message: "Fixed database connection issue"
+    },
+    {
+        hash: "p6q7r8s9t0",
+        message: "Implemented file upload functionality"
+    },
+    {
+        hash: "u1v2w3x4y5",
+        message: "Updated README with installation instructions"
+    }
+];
+
 async function initDB(){
     // creating dummy users
     const users = await User.insertMany(dummyUsers);
@@ -180,7 +204,7 @@ async function initDB(){
             };
             return Task.create(taskData);
         })
-    )
+    );
     console.log(`Tasks added to kanban boards successfully ${tasks}`);
 
     // creating repository for each project
@@ -205,4 +229,16 @@ async function initDB(){
         })
     );
     console.log(`Files added to repositories added successfully ${files}`);
+
+    const commits = await Promise.all(
+        repositories.map((repository, index) => {
+            return Commit.create({
+                hash: dummyCommits[index].hash,
+                message: dummyCommits[index].message,
+                repositoryId: repository._id,
+                userId: users[index]._id
+            })
+        })
+    );
+    console.log(`Commits added successfully ${commits}`);
 }
