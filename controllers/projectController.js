@@ -1,0 +1,148 @@
+const Project = require("../db/models/project");
+
+
+const createProject = async (req, res) => {
+    try {
+        const { name, description } = req.body;
+        const userId = req.session.userId; // Assuming you have user ID from the request
+
+        const newProject = new Project({
+            name,
+            description,
+            userId
+        });
+
+        await newProject.save();
+
+        res.status(201).json({
+            success: true,
+            project: newProject
+        });
+    } catch (error) {
+        console.error("Error creating project:", error);
+        res.status(500).json({ success: false, message: "Internal server error while creating project" });
+    }
+}
+
+const getAllProjects = async (req, res) => {
+    try {
+        const userId = req.session.userId;
+
+        const projects = await Project.find({ userId });
+
+        res.status(200).json({
+            success: true,
+            count: projects.length,
+            projects
+        })
+    } catch (error) {
+        console.error("Error fetching projects:", error);
+        res.status(500).json({ success: false, message: "Internal server error while fetching projects" });
+    }
+}
+
+const updateProject = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { name, description } = req.body;
+
+        // Assuming user ID is available from authentication middleware
+        const userId = req.session.userId;
+
+        // Check if project exists and belongs to user
+        const project = await Project.findOne({ _id: id, userId });
+
+        if (!project) {
+            return res.status(404).json({
+                success: false,
+                error: 'Project not found or you do not have permission'
+            });
+        }
+
+        // Update project
+        const updatedProject = await Project.findByIdAndUpdate(
+            id,
+            { name, description },
+            { new: true, runValidators: true }
+        );
+
+        res.status(200).json({
+            success: true,
+            data: updatedProject
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
+};
+
+const deleteProject = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        // Assuming user ID is available from authentication middleware
+        const userId = req.session.userId;
+
+        // Check if project exists and belongs to user
+        const project = await Project.findOne({ _id: id, userId });
+
+        if (!project) {
+            return res.status(404).json({
+                success: false,
+                error: 'Project not found or you do not have permission'
+            });
+        }
+
+        // Delete project
+        await Project.findByIdAndDelete(id);
+
+        res.status(200).json({
+            success: true,
+            data: {}
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
+};
+
+const getProjectById = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        // Assuming user ID is available from authentication middleware
+        const userId = req.session.userId;
+
+        // Check if project exists and belongs to user
+        const project = await Project.findOne({ _id: id, userId });
+
+        if (!project) {
+            return res.status(404).json({
+                success: false,
+                error: 'Project not found or you do not have permission'
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            data: project
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
+};
+
+module.exports = {
+    createProject,
+    getAllProjects,
+    updateProject,
+    deleteProject,
+    getProjectById
+};
