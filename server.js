@@ -9,6 +9,7 @@ const cookieParser = require("cookie-parser");
 const session = require("express-session");
 
 const authRoutes = require("./routes/authRoutes");
+const taskRouter = require("./routes/taskRoutes.js");
 const projectRoutes = require("./routes/projectRoutes");
 
 const app = express();
@@ -35,6 +36,7 @@ app.use(session({
 }));
 
 app.use("/api/auth", authRoutes);
+app.use("/api/task", taskRouter);
 app.use("/api/projects", projectRoutes);
 
 
