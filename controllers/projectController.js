@@ -129,7 +129,7 @@ const getProjectById = async (req, res) => {
 
         res.status(200).json({
             success: true,
-            data: project
+            project
         });
     } catch (error) {
         res.status(500).json({

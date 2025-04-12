@@ -11,6 +11,7 @@ const session = require("express-session");
 const authRoutes = require("./routes/authRoutes");
 const taskRouter = require("./routes/taskRoutes.js");
 const projectRoutes = require("./routes/projectRoutes");
+const boardRoutes = require("./routes/boardRoutes");
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -38,7 +39,7 @@ app.use(session({
 app.use("/api/auth", authRoutes);
 app.use("/api/task", taskRouter);
 app.use("/api/projects", projectRoutes);
-
+app.use("/api/boards", boardRoutes);
 
 app.get("/", (req, res) => {
     res.send("Hello, World!");
