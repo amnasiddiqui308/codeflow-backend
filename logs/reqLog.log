@@ -31,3 +31,5 @@
 20250412	17:05:37	9da203d7-bc38-4092-98c6-c3a8e845990a	OPTIONS	/api/auth/me	http://localhost:3000
 20250412	17:05:37	6f2db8d4-7c72-4e6f-b233-8f083f22ae60	GET	/api/auth/me	http://localhost:3000
 20250412	17:05:42	12dd1208-5ab5-46f6-8604-18e17caf84a6	GET	/api/auth/me	http://localhost:3000
+20250412	17:34:14	d46afc30-69ee-405f-a8c8-8992dd7ea8e7	OPTIONS	/api/auth/login	http://localhost:3000
+20250412	17:34:14	641a8d83-380e-42c9-a447-c816608f9b60	POST	/api/auth/login	http://localhost:3000
