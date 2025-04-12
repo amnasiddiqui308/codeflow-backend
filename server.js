@@ -13,6 +13,7 @@ const authRoutes = require("./routes/authRoutes");
 const app = express();
 const port = process.env.PORT || 5000;
 
+dotenv.config();
 app.use(logger);
 app.use(cors({
     origin: 'http://localhost:3000', // Your React app URL
