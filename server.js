@@ -9,6 +9,7 @@ const cookieParser = require("cookie-parser");
 const session = require("express-session");
 
 const authRoutes = require("./routes/authRoutes");
+const taskRouter = require("./routes/taskRoutes.js");
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -34,6 +35,7 @@ app.use(session({
 }));
 
 app.use("/api/auth", authRoutes);
+app.use("/api/task", taskRouter);
 
 
 app.get("/", (req, res) => {
