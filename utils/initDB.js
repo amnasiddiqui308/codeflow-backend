@@ -173,7 +173,7 @@ async function initDB() {
     
         // Create users sequentially
         const users = await User.insertMany(dummyUsers);
-        console.log('Users created successfully:', users);
+        // console.log('Users created successfully:', users);
 
         // Assign projects to users
         const assignUsersToProjects = dummyProjects.map((project, index) => ({
@@ -183,7 +183,7 @@ async function initDB() {
 
         // Create projects sequentially
         const projects = await Project.insertMany(assignUsersToProjects);
-        console.log('Projects created successfully:', projects);
+        // console.log('Projects created successfully:', projects);
 
         // Create user-project relationships sequentially
         const userProjects = [];
@@ -194,7 +194,7 @@ async function initDB() {
             });
             userProjects.push(up);
         }
-        console.log('User-Project relationships created successfully:', userProjects);
+        // console.log('User-Project relationships created successfully:', userProjects);
 
         // Create kanban boards sequentially
         const kanbanBoards = [];
@@ -204,7 +204,7 @@ async function initDB() {
             });
             kanbanBoards.push(kanban);
         }
-        console.log('Kanban boards created successfully:', kanbanBoards);
+        // console.log('Kanban boards created successfully:', kanbanBoards);
 
         // Create tasks sequentially
         const tasks = [];
@@ -215,7 +215,7 @@ async function initDB() {
             });
             tasks.push(task);
         }
-        console.log('Tasks created successfully:', tasks);
+        // console.log('Tasks created successfully:', tasks);
 
         // Create repositories sequentially
         const repositories = [];
@@ -225,7 +225,7 @@ async function initDB() {
             });
             repositories.push(repo);
         }
-        console.log('Repositories created successfully:', repositories);
+        // console.log('Repositories created successfully:', repositories);
 
         // Create files sequentially
         const files = [];
@@ -238,7 +238,7 @@ async function initDB() {
             });
             files.push(file);
         }
-        console.log('Files created successfully:', files);
+        // console.log('Files created successfully:', files);
 
         // Create commits sequentially
         const commits = [];
@@ -251,7 +251,7 @@ async function initDB() {
             });
             commits.push(commit);
         }
-        console.log('Commits created successfully:', commits);
+        // console.log('Commits created successfully:', commits);
 
     } catch (error) {
         console.error('Error during database initialization:', error);
