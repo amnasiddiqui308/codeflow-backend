@@ -4,15 +4,31 @@ const bodyParser = require("body-parser");
 const mongoose = require("mongoose");
 const { initDB } = require("./utils/initDB");
 const { logger } = require("./middleware/logger");
+const dotenv = require("dotenv");
+const cookieParser = require("cookie-parser");
+const session = require("express-session");
 
 const app = express();
 const port = process.env.PORT || 5000;
 
 app.use(logger);
-app.use(cors());
+app.use(cors({
+    origin: 'http://localhost:3000', // Your React app URL
+    credentials: true
+}));
+app.use(cookieParser());
 app.use(bodyParser.json());
 app.use(express.json());
-
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        secure: process.env.NODE_ENV === 'production', // true in production
+        httpOnly: true,
+        maxAge: parseInt(process.env.COOKIE_MAX_AGE) // 24 hours
+    }
+}));
 
 app.get("/", (req, res) => {
     res.send("Hello, World!");
@@ -21,7 +37,7 @@ app.get("/", (req, res) => {
 
 const startServer = async () => {
     try {
-        await mongoose.connect('mongodb://localhost:27017/codeflowdb');
+        await mongoose.connect(process.env.MONGODB_URI);
         console.log('MongoDB connected');
 
         app.listen(port, () => {
