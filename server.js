@@ -8,6 +8,8 @@ const dotenv = require("dotenv");
 const cookieParser = require("cookie-parser");
 const session = require("express-session");
 
+const authRoutes = require("./routes/authRoutes");
+
 const app = express();
 const port = process.env.PORT || 5000;
 
@@ -29,6 +31,9 @@ app.use(session({
         maxAge: parseInt(process.env.COOKIE_MAX_AGE) // 24 hours
     }
 }));
+
+app.use("/api/auth", authRoutes);
+
 
 app.get("/", (req, res) => {
     res.send("Hello, World!");
