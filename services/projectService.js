@@ -11,7 +11,7 @@ const Commit = require('../db/models/commit');
  * @param {Object} projectData - Project data
  * @returns {Promise<Object>} - Created project
  */
-const createProject = async (projectData) => {
+const create = async (projectData) => {
     try {
         const project = new Project(projectData);
         const savedProject = await project.save();
@@ -124,13 +124,13 @@ const updateProject = async (projectId, projectData) => {
  * @param {String} projectId - Project ID
  * @returns {Promise<Object>} - Deleted project
  */
-const deleteProject = async (projectId) => {
+const remove = async (projectId) => {
     try {
         // Find and delete the project
         const project = await Project.findById(projectId);
 
         if (!project) {
-            throw new Error('Project not found');
+            throw new Error('Project not found or you do not have permission');
         }
 
         // Find repository associated with the project
@@ -236,12 +236,12 @@ const removeCollaborator = async (projectId, userId) => {
 };
 
 module.exports = {
-    createProject,
+    create,
     getAllProjects,
     getProjectsByUserId,
     getProjectById,
     updateProject,
-    deleteProject,
+    remove,
     addCollaborator,
     removeCollaborator
 };

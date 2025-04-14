@@ -1,4 +1,8 @@
 const Project = require("../db/models/project");
+const {
+    create,
+    remove
+} = require("../services/projectService");
 
 
 const createProject = async (req, res) => {
@@ -6,13 +10,13 @@ const createProject = async (req, res) => {
         const { name, description } = req.body;
         const userId = req.session.userId; // Assuming you have user ID from the request
 
-        const newProject = new Project({
+        const projectData = {
             name,
             description,
             userId
-        });
+        };
 
-        await newProject.save();
+        const newProject = await create(projectData);
 
         res.status(201).json({
             success: true,
@@ -82,21 +86,7 @@ const deleteProject = async (req, res) => {
     try {
         const { id } = req.params;
 
-        // Assuming user ID is available from authentication middleware
-        const userId = req.session.userId;
-
-        // Check if project exists and belongs to user
-        const project = await Project.findOne({ _id: id, userId });
-
-        if (!project) {
-            return res.status(404).json({
-                success: false,
-                error: 'Project not found or you do not have permission'
-            });
-        }
-
-        // Delete project
-        await Project.findByIdAndDelete(id);
+        await remove(id); // Assuming remove is a function that deletes the project
 
         res.status(200).json({
             success: true,
