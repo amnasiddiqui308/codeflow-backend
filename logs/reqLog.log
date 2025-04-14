@@ -877,3 +877,15 @@
 20250414	20:01:37	a7cdcb12-f2eb-421c-ba75-9cb159af6d83	GET	/api/projects	http://localhost:3000
 20250414	20:01:40	baefb49d-e5e7-49fe-b344-b78662894d7e	OPTIONS	/api/auth/logout	http://localhost:3000
 20250414	20:01:40	5056d780-57f3-4ba4-8499-f39b83646863	POST	/api/auth/logout	http://localhost:3000
+20250414	20:08:33	c41adb4f-46ae-4bcf-9c85-e1fab29eb562	OPTIONS	/api/auth/login	http://localhost:3000
+20250414	20:08:33	fa0bf75f-f206-476f-af32-eef30a677eaf	POST	/api/auth/login	http://localhost:3000
+20250414	20:08:33	cded3561-4a5d-467b-923d-d29438bbf031	OPTIONS	/api/projects	http://localhost:3000
+20250414	20:08:33	b063e6f8-6106-4fd3-83db-cc22dec247dd	GET	/api/projects	http://localhost:3000
+20250414	20:08:37	a2dc4ccb-d65d-4206-9872-7dcaeef29632	OPTIONS	/api/projects/67fd24e66a90f16aea636402	http://localhost:3000
+20250414	20:08:37	c6924488-cb90-4f4c-90f0-53e3d55cc8ba	GET	/api/projects/67fd24e66a90f16aea636402	http://localhost:3000
+20250414	20:08:37	1b7e1939-543a-40d8-86c8-1b9a0febb247	OPTIONS	/api/boards/67fd24e66a90f16aea636402	http://localhost:3000
+20250414	20:08:37	d4efc4e8-ad33-416b-9928-67e766f58cc2	GET	/api/boards/67fd24e66a90f16aea636402	http://localhost:3000
+20250414	20:08:46	6e808fc4-c0b5-46d2-abc4-a3bcb1b23852	OPTIONS	/api/projects/67fd24e66a90f16aea636402	http://localhost:3000
+20250414	20:08:46	cb7fd7ae-6f58-4fac-a272-e11255bd91c5	GET	/api/projects/67fd24e66a90f16aea636402	http://localhost:3000
+20250414	20:08:46	3f9a9ba4-9b82-4302-aae3-80ef758c0ef4	OPTIONS	/api/boards/67fd24e66a90f16aea636402	http://localhost:3000
+20250414	20:08:47	251f306f-a97a-4ccf-8bfe-70cd37ef3a9b	GET	/api/boards/67fd24e66a90f16aea636402	http://localhost:3000

@@ -5,7 +5,7 @@ const Task = require('../models/task');
  * @param {Object} taskData - Task data
  * @returns {Promise<Object>} - Created task
  */
-const createTask = async (taskData) => {
+const create = async (taskData) => {
     try {
         const task = new Task(taskData);
         return await task.save();
@@ -75,7 +75,7 @@ const updateTask = async (taskId, taskData) => {
  * @param {String} taskId - Task ID
  * @returns {Promise<Object>} - Deleted task
  */
-const deleteTask = async (taskId) => {
+const remove = async (taskId) => {
     try {
         const task = await Task.findByIdAndDelete(taskId);
 
@@ -114,10 +114,10 @@ const updateTaskStatus = async (taskId, status) => {
 };
 
 module.exports = {
-    createTask,
+    create,
     getTasksByKanbanId,
     getTaskById,
     updateTask,
-    deleteTask,
+    remove,
     updateTaskStatus
 };
