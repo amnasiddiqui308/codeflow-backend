@@ -1,71 +1,82 @@
 const Task = require("../db/models/task.js");
 const mongoose = require("mongoose");
+const {
+    getTasksByKanbanId,
+    create,
+    remove
+} = require("../services/taskService.js");
 
 const createTask = async (req, res) => {
-    const {title, description, status, kanbanId} = req.body;
-    const newTask = new Task(title, description, status, kanbanId);
+    const { title, description, status, kanbanId } = req.body;
+    const taskData = {
+        title,
+        description,
+        status,
+        kanbanId,
+    }
 
     try {
-        await newTask.save();
-        res.status(200).json({success: true, message: "Task added successfully"});    
+        const savedTask = await create(taskData);
+        res.status(200).json({ success: true, message: "Task added successfully", task: savedTask });
     } catch (error) {
-        res.status(500).json({success: true, message: "Server Error."})
+        res.status(500).json({ success: true, message: "Server Error." })
     }
 }
 
 const getAllTasks = async (req, res) => {
     try {
-        const {kanbanId} = req.body;
-        const tasks = await Task.find({kanbanId: kanbanId});
-        res.status(200).json({success: true, data: tasks});
+        const { kanbanId } = req.params;
+        
+        const tasks = await getTasksByKanbanId(kanbanId);
+        res.status(200).json({ success: true, tasks: tasks });
     } catch (error) {
-        res.status(500).json({success: false, message: "Server Error."});
+        res.status(500).json({ success: false, message: "Server Error." });
     }
 }
 
 const getTaskById = async (req, res) => {
-    const {id} = req.params;
+    const { id } = req.params;
 
-    if(!mongoose.Types.ObjectId.isValid(id)) {
-        return res.status(404).json({success: false, message: "Task not found!"});
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(404).json({ success: false, message: "Task not found!" });
     }
 
     try {
         const task = await Task.findById(id);
-        res.status(200).json({success: true, data: task});
+        res.status(200).json({ success: true, data: task });
     } catch (error) {
-        res.status(500).json({success: false, message: "Server Error."});
+        res.status(500).json({ success: false, message: "Server Error." });
     }
 }
 
 const updateTask = async (req, res) => {
-    const {id} = req.params;
-    const {title, description, status, kanbanId} = req.body;
+    const { id } = req.params;
+    const { title, description, status, kanbanId } = req.body;
 
-    if(!mongoose.Types.ObjectId.isValid(id)) {
-        return res.status(404).json({success: false, message: "Task not found!"});
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(404).json({ success: false, message: "Task not found!" });
     }
 
     try {
-        const updatedTask = await Task.findByIdAndUpdate(id, {title, description, status, kanbanId}, {new: true});
-        res.status(200).json({success: true, data: updatedTask});
+        const updatedTask = await Task.findByIdAndUpdate(id, { title, description, status, kanbanId }, { new: true });
+        res.status(200).json({ success: true, data: updatedTask });
     } catch (error) {
-        res.status(500).json({success: false, message: "Server Error."});
+        res.status(500).json({ success: false, message: "Server Error." });
     }
 }
 
 const deleteTask = async (req, res) => {
-    const {id} = req.params;
+    const { id } = req.params;
 
-    if(!mongoose.Types.ObjectId.isValid(id)) {
-        return res.status(404).json({success: false, message: "Task not found!"});
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(404).json({ success: false, message: "Task not found!" });
     }
 
     try {
-        await Task.findByIdAndDelete(id);
-        res.status(200).json({success: true, message: "Task deleted successfully"});
+        await remove(id);
+        res.status(200).json({ success: true, message: "Task deleted successfully" });
     } catch (error) {
-        res.status(500).json({success: false, message: "Server Error."});
+        res.status(500).json({ success: false, message: "Server Error while deleting task." });
     }
 }
 
