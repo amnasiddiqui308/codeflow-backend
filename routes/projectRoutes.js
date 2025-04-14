@@ -5,7 +5,9 @@ const {
     getAllProjects,
     updateProject,
     deleteProject,
-    getProjectById
+    getProjectById,
+    getTotalCommits,
+    getTotalFiles
 } = require("../controllers/projectController");
 const router = express.Router();
 
@@ -17,5 +19,7 @@ router.get("/", getAllProjects);
 router.get("/:id", getProjectById); 
 router.put("/:id", updateProject); 
 router.delete("/:id", deleteProject); 
+router.get("/stats/commits/:id", getTotalCommits);
+router.get("/stats/files/:id", getTotalFiles);
 
 module.exports = router;
