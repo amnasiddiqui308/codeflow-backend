@@ -1,7 +1,14 @@
 const Project = require("../db/models/project");
 const {
     create,
-    remove
+    remove,
+    getTotalCommitsByProjectId,
+    getTotalFilesByProjectId,
+    getTotalCollaboratorsByProjectId,
+    getTotalTasksByProjectId,
+    getDoneTasksByProjectId,
+    getToDoTasksByProjectId,
+    getDoingTasksByProjectId
 } = require("../services/projectService");
 
 
@@ -128,6 +135,40 @@ const getProjectById = async (req, res) => {
         });
     }
 };
+
+const getTotalCommits = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(404).json({ success: false, message: "Project not found!" });
+        }
+
+        const total = getTotalCommitsByProjectId(id);
+        res.status(500).json({success: true, data: total});
+    } catch (error) {
+        res.status(500).json({success: false, error: error.message});
+    }
+};
+
+const getTotalFiles = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(404).json({ success: false, message: "Project not found!" });
+        }
+
+        const total = getTotalFilesByProjectId(id);
+        res.status(500).json({success: true, data: total});
+    } catch (error) {
+        res.status(500).json({success: false, error: error.message});
+    }
+};
+
+const getTotalCollaborators = async (req, res) => {
+    
+}
 
 module.exports = {
     createProject,
