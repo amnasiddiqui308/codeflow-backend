@@ -167,7 +167,18 @@ const getTotalFiles = async (req, res) => {
 };
 
 const getTotalCollaborators = async (req, res) => {
-    
+    try {
+        const { id } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(404).json({ success: false, message: "Project not found!" });
+        }
+
+        const total = getTotalCollaboratorsByProjectId(id);
+        res.status(500).json({success: true, data: total});
+    } catch (error) {
+        res.status(500).json({success: false, error: error.message});
+    }
 }
 
 module.exports = {
