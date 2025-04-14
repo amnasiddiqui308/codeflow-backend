@@ -246,5 +246,12 @@ module.exports = {
     getAllProjects,
     updateProject,
     deleteProject,
-    getProjectById
+    getProjectById,
+    getTotalCommits,
+    getTotalFiles,
+    getTotalCollaborators,
+    getTotalTasks,
+    getTotalDoneTasks,
+    getTotalToDoTasks,
+    getTotalDoingTasks
 };
