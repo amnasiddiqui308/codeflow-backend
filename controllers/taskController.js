@@ -3,7 +3,8 @@ const mongoose = require("mongoose");
 const {
     getTasksByKanbanId,
     create,
-    remove
+    remove,
+    updateTaskStatus
 } = require("../services/taskService.js");
 
 const createTask = async (req, res) => {
@@ -65,6 +66,22 @@ const updateTask = async (req, res) => {
     }
 }
 
+const updateStatus = async (req, res) => {
+    const { id } = req.params;
+    const { status } = req.body;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(404).json({ success: false, message: "Task not found!" });
+    }
+
+    try {
+        const updatedTask = await updateTaskStatus(id, status);
+        res.status(200).json({ success: true, data: updatedTask });
+    } catch (error) {
+        res.status(500).json({ success: false, message: "Server Error." });
+    }
+}
+
 const deleteTask = async (req, res) => {
     const { id } = req.params;
 
@@ -80,4 +97,4 @@ const deleteTask = async (req, res) => {
     }
 }
 
-module.exports = { createTask, getAllTasks, getTaskById, updateTask, deleteTask };
+module.exports = { createTask, getAllTasks, getTaskById, updateTask, deleteTask, updateStatus };
