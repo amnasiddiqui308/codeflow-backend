@@ -9,7 +9,10 @@ const {
     getTotalCommits,
     getTotalFiles,
     getTotalCollaborators,
-    getTotalTasks
+    getTotalTasks,
+    getTotalDoneTasks,
+    getTotalToDoTasks,
+    getTotalDoingTasks
 } = require("../controllers/projectController");
 const router = express.Router();
 
@@ -25,5 +28,8 @@ router.get("/stats/commits/:id", getTotalCommits);
 router.get("/stats/files/:id", getTotalFiles);
 router.get("/stats/collaborators/:id", getTotalCollaborators);
 router.get("/stats/tasks/:id", getTotalTasks);
+router.get("/stats/done/:id", getTotalDoneTasks);
+router.get("/stats/todo/:id", getTotalToDoTasks);
+router.get("/stats/doing/:id", getTotalDoingTasks);
 
 module.exports = router;
