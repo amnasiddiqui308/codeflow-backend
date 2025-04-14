@@ -204,7 +204,7 @@ const getTotalDoneTasks = async (req, res) => {
             return res.status(404).json({ success: false, message: "Project not found!" });
         }
 
-        const total = (id);
+        const total = getDoneTasksByProjectId(id);
         res.status(500).json({success: true, data: total});
     } catch (error) {
         res.status(500).json({success: false, error: error.message});
