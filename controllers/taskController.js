@@ -16,8 +16,8 @@ const createTask = async (req, res) => {
     }
 
     try {
-        await create(taskData);
-        res.status(200).json({ success: true, message: "Task added successfully" });
+        const savedTask = await create(taskData);
+        res.status(200).json({ success: true, message: "Task added successfully", task: savedTask });
     } catch (error) {
         res.status(500).json({ success: true, message: "Server Error." })
     }
@@ -25,9 +25,10 @@ const createTask = async (req, res) => {
 
 const getAllTasks = async (req, res) => {
     try {
-        const { kanbanId } = req.body;
+        const { kanbanId } = req.params;
+        
         const tasks = await getTasksByKanbanId(kanbanId);
-        res.status(200).json({ success: true, data: tasks });
+        res.status(200).json({ success: true, tasks: tasks });
     } catch (error) {
         res.status(500).json({ success: false, message: "Server Error." });
     }

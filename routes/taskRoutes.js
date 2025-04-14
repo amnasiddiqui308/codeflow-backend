@@ -6,7 +6,7 @@ const taskRouter = express.Router();
 
 taskRouter.use(verifyToken);
 
-taskRouter.get("/", getAllTasks);
+taskRouter.get("/:kanbanId", getAllTasks);
 taskRouter.get("/:id", getTaskById);
 taskRouter.post("/", createTask);
 taskRouter.put("/:id", updateTask);
