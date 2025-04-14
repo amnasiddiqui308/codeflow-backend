@@ -372,10 +372,6 @@ const getDoingTasksByProjectId = async (projectId) => {
     }
 };
 
-
-
-
-
 module.exports = {
     create,
     getAllProjects,
@@ -384,5 +380,12 @@ module.exports = {
     updateProject,
     remove,
     addCollaborator,
-    removeCollaborator
+    removeCollaborator,
+    getTotalCommitsByProjectId,
+    getTotalFilesByProjectId,
+    getTotalCollaboratorsByProjectId,
+    getTotalTasksByProjectId,
+    getDoneTasksByProjectId,
+    getToDoTasksByProjectId,
+    getDoingTasksByProjectId
 };
