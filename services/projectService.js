@@ -235,6 +235,143 @@ const removeCollaborator = async (projectId, userId) => {
     }
 };
 
+/**
+ * Get project statistics (commits count)
+ * @param {String} projectId - Project ID
+ * @returns {Promise<Object>} - Object with files and commits count
+ */
+const getTotalCommitsByProjectId = async (projectId) => {
+    try {
+        const repository = await Repository.findOne({projectId: projectId});
+        if(!repository) {
+            return 0; // no repository, so no commits
+        }
+
+        const totalCommits = await Commit.countDocuments({repositoryId: repository._id});
+        
+        return totalCommits;
+    } catch (error) {
+        throw new Error(`Error getting commit count: ${error.message}`);
+    }
+};
+
+/**
+ * Get total files count for a project
+ * @param {String} projectId - Project ID
+ * @returns {Promise<Number>} - Total number of files
+ */
+const getTotalFilesByProjectId = async (projectId) => {
+    try {
+        const repository = await Repository.findOne({projectId: projectId});
+
+        if(!repository) {
+            return 0; // no repository, so no files
+        }
+
+        const totalFiles = await File.countDocuments({repositoryId: repository._id});
+
+        return totalFiles;
+    } catch (error) {
+        throw new Error(`Error getting file count: ${error.message}`);
+    }
+};
+
+/**
+ * Get collaborators for a project
+ * @param {String} projectId - Project ID 
+ * @returns {Promise<Number>} 
+ */
+const getTotalCollaboratorsByProjectId = async (projectId) => {
+    try {
+        const totalCollaborators = await UserProject.countDocuments({projectId: projectId});
+
+        return totalCollaborators;
+    } catch (error) {
+        throw new Error(`Error getting collaborator count: ${error.message}`);
+    }
+};
+
+/**
+ * Get total tasks count for a project
+ * @param {String} projectId - Project ID
+ * @returns {Promise<Number>} - Total number of tasks
+ */
+const getTotalTasksByProjectId = async (projectId) => {
+    try {
+        const kanban = await Kanban.findOne({projectId: projectId});
+
+        if(!kanban) {
+            return 0; // no kanban, no tasks
+        }
+
+        const totalTasks = await Task.countDocuments({kanbanId: kanban._id});
+
+        return totalTasks;
+    } catch (error) {
+        throw new Error(`Error getting task count: ${error.message}`);
+    }
+};
+
+/**
+ * Get count of "done" tasks for a project
+ * @param {String} projectId - Project ID
+ * @returns {Promise<Number>} - Number of "Done" tasks
+ */
+const getDoneTasksByProjectId = async (projectId) => {
+    try {
+        const kanban = await Kanban.findOne({projectId: projectId});
+
+        if(!kanban) {
+            return 0; // no kanban, no tasks
+        }
+
+        const totalTasksDone = await Task.countDocuments({kanbanId: kanban._id, status: "Done"});
+        return totalTasksDone;
+    } catch (error) {
+        throw new Error(`Error getting "Done" task count: ${error.message}`);
+    }
+};
+
+/**
+ * Get count of "To Do" tasks for a project
+ * @param {String} projectId - Project ID
+ * @returns {Promise<Number>} - Number of "To Do" tasks
+ */
+const getToDoTasksByProjectId = async (projectId) => {
+    try {
+        const kanban = await Kanban.findOne({projectId: projectId});
+
+        if(!kanban) {
+            return 0; // no kanban, no tasks
+        }
+
+        const totalToDoTasks = await Task.countDocuments({kanbanId: kanban._id, status: "To Do"});
+        return totalToDoTasks;
+    } catch (error) {
+        throw new Error(`Error getting "To Do" task count: ${error.message}`);
+    }
+};
+
+/**
+ * Get count of "Doing" tasks for a project
+ * @param {String} projectId - Project ID
+ * @returns {Promise<Number>} - Number of "Doing" tasks
+ */
+const getDoingTasksByProjectId = async (projectId) => {
+    try {
+        const kanban = await Kanban.findOne({projectId: projectId});
+
+        if(!kanban) {
+            return 0; // no kanban, no tasks
+        }
+
+        const totalDoingTasks = await Task.countDocuments({kanbanId: kanban._id, status: "Doing"});
+        return totalDoingTasks;
+    } catch (error) {
+        throw new Error(`Error getting "Doing" task count: ${error.message}`);
+    }
+};
+
 module.exports = {
     create,
     getAllProjects,
@@ -243,5 +380,12 @@ module.exports = {
     updateProject,
     remove,
     addCollaborator,
-    removeCollaborator
+    removeCollaborator,
+    getTotalCommitsByProjectId,
+    getTotalFilesByProjectId,
+    getTotalCollaboratorsByProjectId,
+    getTotalTasksByProjectId,
+    getDoneTasksByProjectId,
+    getToDoTasksByProjectId,
+    getDoingTasksByProjectId
 };
