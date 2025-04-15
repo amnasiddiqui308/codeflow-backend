@@ -1,4 +1,5 @@
 const Project = require("../db/models/project");
+const User = require("../db/models/user");
 const {
     create,
     remove,
@@ -8,7 +9,8 @@ const {
     getTotalTasksByProjectId,
     getDoneTasksByProjectId,
     getToDoTasksByProjectId,
-    getDoingTasksByProjectId
+    getDoingTasksByProjectId,
+    addCollaborator
 } = require("../services/projectService");
 const mongoose = require("mongoose")
 
@@ -136,6 +138,35 @@ const getProjectById = async (req, res) => {
     }
 };
 
+const addCollaboratorToProject = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { username } = req.body; // Assuming you send the collaborator ID in the request body
+
+        const user = await User.findOne({ username: username });
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                error: 'User not found'
+            });
+        }
+
+        const userId = user._id; // Assuming you have the user ID from the request
+        await addCollaborator(id, userId); // Assuming addCollaborator is a function that adds the collaborator
+        return res.status(200).json({
+            success: true,
+            message: 'Collaborator added successfully'
+        });
+    } catch (error) {
+        console.error("Error adding collaborator:", error);
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
+};
+
+
 const getTotalCommits = async (req, res) => {
     try {
         const { id } = req.params;
@@ -253,5 +284,6 @@ module.exports = {
     getTotalTasks,
     getTotalDoneTasks,
     getTotalToDoTasks,
-    getTotalDoingTasks
+    getTotalDoingTasks,
+    addCollaboratorToProject
 };

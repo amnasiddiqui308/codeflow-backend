@@ -12,7 +12,8 @@ const {
     getTotalTasks,
     getTotalDoneTasks,
     getTotalToDoTasks,
-    getTotalDoingTasks
+    getTotalDoingTasks,
+    addCollaboratorToProject
 } = require("../controllers/projectController");
 const router = express.Router();
 
@@ -31,5 +32,6 @@ router.get("/stats/tasks/:id", getTotalTasks);
 router.get("/stats/done/:id", getTotalDoneTasks);
 router.get("/stats/todo/:id", getTotalToDoTasks);
 router.get("/stats/doing/:id", getTotalDoingTasks);
+router.post("/collaborator/:id", addCollaboratorToProject)
 
 module.exports = router;
