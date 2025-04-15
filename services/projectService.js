@@ -5,6 +5,7 @@ const Kanban = require('../db/models/kanban');
 const Task = require('../db/models/task');
 const File = require('../db/models/file');
 const Commit = require('../db/models/commit');
+const mongoose = require("mongoose")
 
 /**
  * Create a new project
