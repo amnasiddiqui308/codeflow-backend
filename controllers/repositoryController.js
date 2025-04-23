@@ -56,5 +56,7 @@ const getAllCommits = async (req, res) => {
 };
 
 module.exports = {
-    getRepositoryFromProjectId
+    getRepositoryFromProjectId,
+    getAllFiles,
+    getAllCommits
 }
