@@ -94,6 +94,26 @@ const getFilesByRepositoryId = async (repositoryId) => {
     }
 };
 
+const getCommitsByRepositoryId = async (repositoryId) => {
+    try {
+        const repository = await Repository.findById(repositoryId);
+
+        if (!repository) {
+            throw new Error('Repository not found');
+        }
+
+        const commits = await Commit.find({ repositoryId: repositoryId });
+
+        if (!commits) {
+            throw new Error("No Commits Found");
+        }
+
+        return commits;
+    } catch (error) {
+        throw new Error(`Error getting commits in repository: ${error.message}`);
+    }
+};
+
 module.exports = {
     getRepositoryByProjectId,
     updateRepository,
