@@ -1,6 +1,7 @@
 const {
     getRepositoryByProjectId,
-    getFilesByRepositoryId
+    getFilesByRepositoryId,
+    getCommitsByRepositoryId
 } = require("../services/repositoryService");
 
 
@@ -11,7 +12,7 @@ const getRepositoryFromProjectId = async (req, res) => {
         if (!repository) {
             return res.status(404).json({ message: "Repository not found" });
         }
-        
+
         return res.status(200).json({
             success: true,
             repository
@@ -24,7 +25,7 @@ const getRepositoryFromProjectId = async (req, res) => {
 
 const getAllFiles = async (req, res) => {
     try {
-        const {repositoryId} = req.params;
+        const { repositoryId } = req.params;
 
         if (!mongoose.Types.ObjectId.isValid(repositoryId)) {
             return res.status(404).json({ success: false, message: "Repository not found!" });
@@ -32,12 +33,28 @@ const getAllFiles = async (req, res) => {
 
         const files = await getFilesByRepositoryId(repositoryId);
 
-        res.status(200).json({success: true, data: files});
+        res.status(200).json({ success: true, data: files });
     } catch (error) {
-         res.status(500).json({success: false, error: error.message});
+        res.status(500).json({ success: false, error: error.message });
+    }
+};
+
+const getAllCommits = async (req, res) => {
+    try {
+        const { repositoryId } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(repositoryId)) {
+            return res.status(404).json({ success: false, message: "Repository not found!" });
+        }
+
+        const commits = await getCommitsByRepositoryId(repositoryId);
+
+        res.status(200).json({ success: true, data: commits });
+    } catch (error) {
+        res.status(500).json({ success: false, error: error.message });
     }
 };
 
 module.exports = {
-    getRepositoryFromProjectId  
+    getRepositoryFromProjectId
 }
