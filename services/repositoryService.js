@@ -117,5 +117,7 @@ const getCommitsByRepositoryId = async (repositoryId) => {
 module.exports = {
     getRepositoryByProjectId,
     updateRepository,
-    deleteRepository
+    deleteRepository,
+    getFilesByRepositoryId,
+    getCommitsByRepositoryId
 };
