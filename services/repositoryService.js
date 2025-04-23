@@ -73,6 +73,27 @@ const deleteRepository = async (repositoryId) => {
     }
 };
 
+const getFilesByRepositoryId = async (repositoryId) => {
+    try {
+        const repository = await Repository.findById(repositoryId);
+
+        if (!repository) {
+            throw new Error('Repository not found');
+        }
+
+        const files = await File.find({ repositoryId: repositoryId });
+
+        if (!files) {
+            throw new Error("No Files Found");
+        }
+
+        return files;
+
+    } catch (error) {
+        throw new Error(`Error getting files in repository: ${error.message}`);
+    }
+};
+
 module.exports = {
     getRepositoryByProjectId,
     updateRepository,
