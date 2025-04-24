@@ -1,7 +1,6 @@
 const {
     getRepositoryByProjectId,
-    getFilesByRepositoryId,
-    getCommitsByRepositoryId
+    getFilesByRepositoryId
 } = require("../services/repositoryService");
 
 
@@ -39,24 +38,8 @@ const getAllFiles = async (req, res) => {
     }
 };
 
-const getAllCommits = async (req, res) => {
-    try {
-        const { repositoryId } = req.params;
-
-        if (!mongoose.Types.ObjectId.isValid(repositoryId)) {
-            return res.status(404).json({ success: false, message: "Repository not found!" });
-        }
-
-        const commits = await getCommitsByRepositoryId(repositoryId);
-
-        res.status(200).json({ success: true, data: commits });
-    } catch (error) {
-        res.status(500).json({ success: false, error: error.message });
-    }
-};
 
 module.exports = {
     getRepositoryFromProjectId,
-    getAllFiles,
-    getAllCommits
+    getAllFiles
 }

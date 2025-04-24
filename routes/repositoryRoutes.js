@@ -2,8 +2,7 @@ const express = require("express");
 
 const {
     getRepositoryFromProjectId,
-    getAllFiles,
-    getAllCommits
+    getAllFiles
 } = require("../controllers/repositoryController");
 const { verifyToken } = require("../middleware/auth");
 
@@ -13,6 +12,5 @@ router.use(verifyToken);
 
 router.get("/:projectId", getRepositoryFromProjectId); // Get repository by projectId
 router.get("/files/:repositoryId", getAllFiles);
-router.get("/commits/:repositoryId", getAllCommits);
 
 module.exports = router;

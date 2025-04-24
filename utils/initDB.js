@@ -5,7 +5,6 @@ const Kanban = require("../db/models/kanban.js")
 const Task = require("../db/models/task.js")
 const Repository = require("../db/models/repository.js")
 const File = require("../db/models/file.js")
-const Commit = require("../db/models/commit.js")
 
 const dummyUsers = [
     {
@@ -116,44 +115,31 @@ const dummyTasks = [
 const dummyFiles = [
     {
         name: 'index.html',
-        content: '<!DOCTYPE html>\n<html>\n<head>\n<title>Project</title>\n</head>\n<body>\n</body>\n</html>'
-    },
-    {
-        name: 'styles.css',
-        content: 'body {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  padding: 0;\n}'
-    },
-    {
-        name: 'app.js',
-        content: 'console.log("Hello World");\n\nfunction init() {\n  // Application initialization\n}'
-    },
-    {
-        name: 'README.md',
-        content: '# Project Documentation\n\n## Getting Started\n\n1. Install dependencies\n2. Run the server'
-    },
-    {
-        name: 'config.json',
-        content: '{\n  "apiUrl": "https://api.example.com",\n  "debugMode": false\n}'
-    }
-];
-
-const dummyCommits = [
-    {
+        content: '<!DOCTYPE html>\n<html>\n<head>\n<title>Project</title>\n</head>\n<body>\n</body>\n</html>',
         hash: "a1b2c3d4e5",
         message: "Initial project setup"
     },
     {
+        name: 'styles.css',
+        content: 'body {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  padding: 0;\n}',
         hash: "f6g7h8i9j0",
         message: "Added authentication middleware"
     },
     {
+        name: 'app.js',
+        content: 'console.log("Hello World");\n\nfunction init() {\n  // Application initialization\n}',
         hash: "k1l2m3n4o5",
         message: "Fixed database connection issue"
     },
     {
+        name: 'README.md',
+        content: '# Project Documentation\n\n## Getting Started\n\n1. Install dependencies\n2. Run the server',
         hash: "p6q7r8s9t0",
         message: "Implemented file upload functionality"
     },
     {
+        name: 'config.json',
+        content: '{\n  "apiUrl": "https://api.example.com",\n  "debugMode": false\n}',
         hash: "u1v2w3x4y5",
         message: "Updated README with installation instructions"
     }
@@ -169,7 +155,6 @@ async function initDB() {
         await Task.deleteMany({});
         await Repository.deleteMany({});
         await File.deleteMany({});
-        await Commit.deleteMany({});
     
         // Create users sequentially
         const users = await User.insertMany(dummyUsers);
@@ -233,6 +218,8 @@ async function initDB() {
             const file = await File.create({
                 name: dummyFiles[i].name,
                 content: dummyFiles[i].content,
+                hash: dummyFiles[i].hash,
+                message: dummyFiles[i].message,
                 repositoryId: repositories[i]._id,
                 userId: users[i]._id
             });
@@ -240,18 +227,6 @@ async function initDB() {
         }
         // console.log('Files created successfully:', files);
 
-        // Create commits sequentially
-        const commits = [];
-        for (let i = 0; i < repositories.length; i++) {
-            const commit = await Commit.create({
-                hash: dummyCommits[i].hash,
-                message: dummyCommits[i].message,
-                repositoryId: repositories[i]._id,
-                userId: users[i]._id
-            });
-            commits.push(commit);
-        }
-        // console.log('Commits created successfully:', commits);
 
     } catch (error) {
         console.error('Error during database initialization:', error);

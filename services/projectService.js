@@ -4,7 +4,6 @@ const Repository = require('../db/models/repository');
 const Kanban = require('../db/models/kanban');
 const Task = require('../db/models/task');
 const File = require('../db/models/file');
-const Commit = require('../db/models/commit');
 const mongoose = require("mongoose")
 
 /**
@@ -141,8 +140,6 @@ const remove = async (projectId) => {
             // Delete all files associated with the repository
             await File.deleteMany({ repositoryId: repository._id });
 
-            // Delete all commits associated with the repository
-            await Commit.deleteMany({ repositoryId: repository._id });
 
             // Delete the repository
             await Repository.findByIdAndDelete(repository._id);
@@ -248,7 +245,7 @@ const getTotalCommitsByProjectId = async (projectId) => {
             return 0; // no repository, so no commits
         }
 
-        const totalCommits = await Commit.countDocuments({repositoryId: repository._id});
+        const totalCommits = await File.countDocuments({repositoryId: repository._id});
         
         return totalCommits;
     } catch (error) {
