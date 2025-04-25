@@ -1,5 +1,6 @@
 const Project = require("../db/models/project");
 const User = require("../db/models/user");
+const UserProject = require("../db/models/user-project")
 const {
     create,
     remove,
@@ -41,16 +42,54 @@ const getAllProjects = async (req, res) => {
     try {
         const userId = req.session.userId;
 
-        const projects = await Project.find({ userId });
+        // Get projects where user is the owner
+        const ownedProjects = await Project.find({ userId })
+            .populate('userId', 'name username image'); // Optional: populate user details
+
+        // Get projects where user is a collaborator
+        const collaborationProjects = await UserProject.find({ userId })
+            .populate({
+                path: 'projectId',
+                populate: {
+                    path: 'userId',
+                    select: 'name username image' // Optional: populate project owner details
+                }
+            });
+
+        // Combine and format the results
+        const projects = [
+            ...ownedProjects.map(p => ({ ...p.toObject(), role: 'owner' })),
+            ...collaborationProjects.map(cp => ({ 
+                ...cp.projectId.toObject(), 
+                role: 'collaborator' 
+            }))
+        ];
+
+        const uniqueProjects = projects.reduce((acc, project) => {
+            const existingProject = acc.find(p => p._id.toString() === project._id.toString());
+            
+            if (!existingProject) {
+                acc.push(project);
+            } else if (existingProject.role === 'collaborator' && project.role === 'owner') {
+                // Replace collaborator with owner if we find an owner version
+                acc = acc.filter(p => p._id.toString() !== project._id.toString());
+                acc.push(project);
+            }
+            
+            return acc;
+        }, []);
 
         res.status(200).json({
             success: true,
-            count: projects.length,
-            projects
-        })
+            count: uniqueProjects.length,
+            projects: uniqueProjects
+        });
     } catch (error) {
         console.error("Error fetching projects:", error);
-        res.status(500).json({ success: false, message: "Internal server error while fetching projects" });
+        res.status(500).json({ 
+            success: false, 
+            message: "Internal server error while fetching projects" 
+        });
     }
 }
 
@@ -117,7 +156,7 @@ const getProjectById = async (req, res) => {
         const userId = req.session.userId;
 
         // Check if project exists and belongs to user
-        const project = await Project.findOne({ _id: id, userId });
+        const project = await Project.findOne({ _id: id });
 
         if (!project) {
             return res.status(404).json({
