@@ -1,3 +1,5 @@
+const mongoose = require("mongoose")
+
 const {
     getRepositoryByProjectId,
     getFilesByRepositoryId
@@ -32,7 +34,7 @@ const getAllFiles = async (req, res) => {
 
         const files = await getFilesByRepositoryId(repositoryId);
 
-        res.status(200).json({ success: true, data: files });
+        res.status(200).json({ success: true, files });
     } catch (error) {
         res.status(500).json({ success: false, error: error.message });
     }

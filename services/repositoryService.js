@@ -80,7 +80,7 @@ const getFilesByRepositoryId = async (repositoryId) => {
             throw new Error('Repository not found');
         }
 
-        const files = await File.find({ repositoryId: repositoryId });
+        const files = await File.find({ repositoryId: repositoryId }).populate("userId", "username");
 
         if (!files) {
             throw new Error("No Files Found");
